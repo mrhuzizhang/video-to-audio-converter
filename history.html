@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>转换历史 - 音影转换器</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-content">
+            <div class="back-button" onclick="history.back()">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="page-title">
+                <h1>转换历史</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-sm btn-secondary" onclick="showFilter()">
+                    <i class="fas fa-filter"></i>
+                </button>
+                <button class="btn btn-sm btn-secondary" onclick="showSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 搜索栏 -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-input">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="搜索文件名..." id="searchInput">
+                <button class="clear-search" onclick="clearSearch()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 筛选栏 -->
+    <section class="filter-section">
+        <div class="filter-container">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">全部</button>
+                <button class="filter-tab" data-filter="video">视频文件</button>
+                <button class="filter-tab" data-filter="audio">音频文件</button>
+                <button class="filter-tab" data-filter="favorite">收藏</button>
+            </div>
+            <div class="filter-sort">
+                <select id="sortSelect">
+                    <option value="date-desc">最新优先</option>
+                    <option value="date-asc">最早优先</option>
+                    <option value="name-asc">名称A-Z</option>
+                    <option value="name-desc">名称Z-A</option>
+                    <option value="size-desc">大小优先</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 统计信息 -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-video"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">视频文件</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-audio"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">142</div>
+                        <div class="stat-label">音频文件</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">收藏文件</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number">2.1GB</div>
+                        <div class="stat-label">已用空间</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文件列表 -->
+        <section class="files-section">
+            <div class="files-header">
+                <h2>文件列表</h2>
+                <div class="view-options">
+                    <button class="view-btn active" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                    <button class="view-btn" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="files-list" id="filesList">
+                <!-- 文件项 -->
+                <div class="file-item" data-type="audio" data-favorite="true">
+                    <div class="file-icon">
+                        <i class="fas fa-file-audio"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">音乐视频转换.mp3</div>
+                        <div class="file-meta">
+                            <span class="file-size">4.2MB</span>
+                            <span class="file-duration">5:30</span>
+                            <span class="file-quality">320kbps</span>
+                            <span class="file-date">2024-12-19 14:30</span>
+                        </div>
+                        <div class="file-tags">
+                            <span class="tag favorite">
+                                <i class="fas fa-heart"></i>
+                                收藏
+                            </span>
+                            <span class="tag premium">
+                                <i class="fas fa-crown"></i>
+                                会员
+                            </span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="action-btn" onclick="playFile(this)" title="播放">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="action-btn" onclick="downloadFile(this)" title="下载">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="action-btn" onclick="shareFile(this)" title="分享">
+                            <i class="fas fa-share"></i>
+                        </button>
+                        <button class="action-btn" onclick="editFile(this)" title="编辑">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" onclick="deleteFile(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="file-item" data-type="video">
+                    <div class="file-icon">
+                        <i class="fas fa-file-video"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">教程视频.mp4</div>
+                        <div class="file-meta">
+                            <span class="file-size">45.6MB</span>
+                            <span class="file-duration">12:45</span>
+                            <span class="file-resolution">1920x1080</span>
+                            <span class="file-date">2024-12-18 16:20</span>
+                        </div>
+                        <div class="file-tags">
+                            <span class="tag processing">
+                                <i class="fas fa-clock"></i>
+                                待转换
+                            </span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="action-btn" onclick="convertFile(this)" title="转换">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        <button class="action-btn" onclick="previewFile(this)" title="预览">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn" onclick="deleteFile(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="file-item" data-type="audio">
+                    <div class="file-icon">
+                        <i class="fas fa-file-audio"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">播客录音.wav</div>
+                        <div class="file-meta">
+                            <span class="file-size">15.8MB</span>
+                            <span class="file-duration">25:12</span>
+                            <span class="file-quality">无损</span>
+                            <span class="file-date">2024-12-17 09:15</span>
+                        </div>
+                        <div class="file-tags">
+                            <span class="tag premium">
+                                <i class="fas fa-crown"></i>
+                                会员
+                            </span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="action-btn" onclick="playFile(this)" title="播放">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="action-btn" onclick="downloadFile(this)" title="下载">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="action-btn" onclick="shareFile(this)" title="分享">
+                            <i class="fas fa-share"></i>
+                        </button>
+                        <button class="action-btn" onclick="editFile(this)" title="编辑">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" onclick="deleteFile(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="file-item" data-type="video">
+                    <div class="file-icon">
+                        <i class="fas fa-file-video"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">会议录制.mov</div>
+                        <div class="file-meta">
+                            <span class="file-size">128.3MB</span>
+                            <span class="file-duration">45:30</span>
+                            <span class="file-resolution">1280x720</span>
+                            <span class="file-date">2024-12-16 11:45</span>
+                        </div>
+                        <div class="file-tags">
+                            <span class="tag large">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                大文件
+                            </span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="action-btn" onclick="convertFile(this)" title="转换">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        <button class="action-btn" onclick="previewFile(this)" title="预览">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn" onclick="deleteFile(this)" title="删除">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination">
+                <button class="page-btn" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <span class="page-dots">...</span>
+                <button class="page-btn">10</button>
+                <button class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 批量操作 -->
+        <section class="batch-actions-section" id="batchActions" style="display: none;">
+            <div class="batch-actions">
+                <div class="batch-info">
+                    <span>已选择 <span id="selectedCount">0</span> 个文件</span>
+                </div>
+                <div class="batch-buttons">
+                    <button class="btn btn-sm btn-primary" onclick="batchDownload()">
+                        <i class="fas fa-download"></i>
+                        批量下载
+                    </button>
+                    <button class="btn btn-sm btn-secondary" onclick="batchConvert()">
+                        <i class="fas fa-exchange-alt"></i>
+                        批量转换
+                    </button>
+                    <button class="btn btn-sm btn-danger" onclick="batchDelete()">
+                        <i class="fas fa-trash"></i>
+                        批量删除
+                    </button>
+                    <button class="btn btn-sm btn-outline" onclick="cancelSelection()">
+                        <i class="fas fa-times"></i>
+                        取消选择
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="convert.html" class="nav-item">
+            <i class="fas fa-exchange-alt"></i>
+            <span>转换</span>
+        </a>
+        <a href="history.html" class="nav-item active">
+            <i class="fas fa-history"></i>
+            <span>历史</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html> 

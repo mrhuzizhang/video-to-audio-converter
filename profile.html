@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 音影转换器</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-content">
+            <div class="back-button" onclick="history.back()">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="page-title">
+                <h1>个人中心</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-sm btn-secondary" onclick="showSettings()">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 用户信息卡片 -->
+        <section class="user-profile-section">
+            <div class="user-profile-card">
+                <div class="user-avatar">
+                    <img src="https://via.placeholder.com/80" alt="用户头像">
+                    <button class="avatar-edit" onclick="editAvatar()">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                <div class="user-info">
+                    <h2 class="user-name">张三</h2>
+                    <div class="user-membership">
+                        <span class="membership-badge free">
+                            <i class="fas fa-user"></i>
+                            免费用户
+                        </span>
+                        <button class="upgrade-btn" onclick="upgradeMembership()">
+                            升级会员
+                        </button>
+                    </div>
+                    <div class="user-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">156</span>
+                            <span class="stat-label">转换次数</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">23</span>
+                            <span class="stat-label">收藏文件</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">30</span>
+                            <span class="stat-label">使用天数</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 会员信息 -->
+        <section class="membership-section">
+            <div class="membership-card">
+                <div class="membership-header">
+                    <h3>会员信息</h3>
+                    <button class="btn btn-sm btn-primary" onclick="upgradeMembership()">
+                        升级会员
+                    </button>
+                </div>
+                <div class="membership-content">
+                    <div class="membership-plan">
+                        <div class="plan-info">
+                            <div class="plan-name">免费用户</div>
+                            <div class="plan-desc">基础功能，每日限制</div>
+                        </div>
+                        <div class="plan-limits">
+                            <div class="limit-item">
+                                <span class="limit-label">文件大小</span>
+                                <span class="limit-value">50MB</span>
+                            </div>
+                            <div class="limit-item">
+                                <span class="limit-label">每日转换</span>
+                                <span class="limit-value">10次</span>
+                            </div>
+                            <div class="limit-item">
+                                <span class="limit-label">存储空间</span>
+                                <span class="limit-value">100MB</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="membership-progress">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>今日转换</span>
+                                <span>3/10</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span>存储使用</span>
+                                <span>45MB/100MB</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能菜单 -->
+        <section class="menu-section">
+            <div class="menu-group">
+                <h3>文件管理</h3>
+                <div class="menu-list">
+                    <a href="history.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">转换历史</span>
+                            <span class="menu-desc">查看所有转换记录</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                    <a href="favorites.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">我的收藏</span>
+                            <span class="menu-desc">收藏的重要文件</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                    <a href="storage.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">云端存储</span>
+                            <span class="menu-desc">管理云端文件</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <h3>会员服务</h3>
+                <div class="menu-list">
+                    <a href="membership.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">会员中心</span>
+                            <span class="menu-desc">升级会员享受更多功能</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                    <a href="orders.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">订单记录</span>
+                            <span class="menu-desc">查看购买记录</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                    <a href="invite.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">邀请好友</span>
+                            <span class="menu-desc">邀请好友获得奖励</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                <h3>设置与帮助</h3>
+                <div class="menu-list">
+                    <a href="settings.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">设置</span>
+                            <span class="menu-desc">应用设置和偏好</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                    <a href="help.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">帮助中心</span>
+                            <span class="menu-desc">使用指南和常见问题</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                    <a href="feedback.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-comment"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">意见反馈</span>
+                            <span class="menu-desc">告诉我们您的建议</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                    <a href="about.html" class="menu-item">
+                        <div class="menu-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="menu-content">
+                            <span class="menu-title">关于我们</span>
+                            <span class="menu-desc">版本信息和联系方式</span>
+                        </div>
+                        <div class="menu-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 快捷操作 -->
+        <section class="quick-actions-section">
+            <div class="quick-actions">
+                <button class="quick-action-btn" onclick="clearCache()">
+                    <div class="action-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <span>清理缓存</span>
+                </button>
+                <button class="quick-action-btn" onclick="exportData()">
+                    <div class="action-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <span>导出数据</span>
+                </button>
+                <button class="quick-action-btn" onclick="backupFiles()">
+                    <div class="action-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <span>备份文件</span>
+                </button>
+                <button class="quick-action-btn" onclick="shareApp()">
+                    <div class="action-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <span>分享应用</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 退出登录 -->
+        <section class="logout-section">
+            <button class="btn btn-danger btn-full" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                退出登录
+            </button>
+        </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="convert.html" class="nav-item">
+            <i class="fas fa-exchange-alt"></i>
+            <span>转换</span>
+        </a>
+        <a href="history.html" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>历史</span>
+        </a>
+        <a href="profile.html" class="nav-item active">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html> 

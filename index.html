@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音影转换器</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <span>音影转换器</span>
+            </div>
+            <div class="user-info">
+                <div class="membership-badge free">
+                    <i class="fas fa-user"></i>
+                    <span>免费用户</span>
+                </div>
+                <div class="user-avatar">
+                    <img src="https://via.placeholder.com/40" alt="用户头像">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 欢迎区域 -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h1>快速将视频转换为音频</h1>
+                <p>支持多种格式，高质量输出，简单易用</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50万+</span>
+                        <span class="stat-label">用户信赖</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1000万+</span>
+                        <span class="stat-label">文件转换</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">成功率</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文件上传区域 -->
+        <section class="upload-section">
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>选择视频文件</h3>
+                    <p>支持 MP4、AVI、MOV、MKV、FLV 等格式</p>
+                    <div class="upload-buttons">
+                        <button class="btn btn-primary" onclick="chooseFile()">
+                            <i class="fas fa-folder-open"></i>
+                            选择文件
+                        </button>
+                        <button class="btn btn-secondary" onclick="chooseFromChat()">
+                            <i class="fab fa-weixin"></i>
+                            从聊天记录选择
+                        </button>
+                    </div>
+                    <div class="upload-tip">
+                        <i class="fas fa-info-circle"></i>
+                        免费用户单个文件最大50MB，会员用户最大500MB
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最近文件 -->
+        <section class="recent-files-section">
+            <div class="section-header">
+                <h2>最近文件</h2>
+                <a href="history.html" class="view-all">查看全部</a>
+            </div>
+            <div class="recent-files-list">
+                <div class="file-item">
+                    <div class="file-icon">
+                        <i class="fas fa-file-video"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">示例视频.mp4</div>
+                        <div class="file-meta">
+                            <span class="file-size">25.6MB</span>
+                            <span class="file-date">2024-12-19</span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="btn btn-sm btn-primary">重新转换</button>
+                        <button class="btn btn-sm btn-secondary">下载</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能特色 -->
+        <section class="features-section">
+            <h2>功能特色</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>快速转换</h3>
+                    <p>云端处理，3分钟内完成转换</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>多种格式</h3>
+                    <p>支持MP3、WAV、AAC、FLAC等格式</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>安全可靠</h3>
+                    <p>文件加密存储，隐私安全保护</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>云端存储</h3>
+                    <p>自动云端备份，随时访问下载</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 会员升级 -->
+        <section class="membership-section">
+            <div class="membership-content">
+                <div class="membership-info">
+                    <h2>升级会员，享受更多功能</h2>
+                    <p>解锁高级功能，提升转换体验</p>
+                    <ul class="membership-benefits">
+                        <li><i class="fas fa-check"></i> 大文件支持（最大500MB）</li>
+                        <li><i class="fas fa-check"></i> 无损音频输出</li>
+                        <li><i class="fas fa-check"></i> 批量处理功能</li>
+                        <li><i class="fas fa-check"></i> 高级编辑工具</li>
+                        <li><i class="fas fa-check"></i> 10GB云存储空间</li>
+                        <li><i class="fas fa-check"></i> 去除广告</li>
+                    </ul>
+                </div>
+                <div class="membership-pricing">
+                    <div class="price-card">
+                        <div class="price-header">
+                            <h3>基础会员</h3>
+                            <div class="price">¥9.9<span>/月</span></div>
+                        </div>
+                        <button class="btn btn-primary">立即升级</button>
+                    </div>
+                    <div class="price-card featured">
+                        <div class="price-header">
+                            <h3>高级会员</h3>
+                            <div class="price">¥19.9<span>/月</span></div>
+                        </div>
+                        <button class="btn btn-primary">立即升级</button>
+                    </div>
+                    <div class="price-card">
+                        <div class="price-header">
+                            <h3>年度会员</h3>
+                            <div class="price">¥99<span>/年</span></div>
+                        </div>
+                        <button class="btn btn-primary">立即升级</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>首页</span>
+        </a>
+        <a href="convert.html" class="nav-item">
+            <i class="fas fa-exchange-alt"></i>
+            <span>转换</span>
+        </a>
+        <a href="history.html" class="nav-item">
+            <i class="fas fa-history"></i>
+            <span>历史</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>我的</span>
+        </a>
+    </nav>
+
+    <input type="file" id="fileInput" accept="video/*" style="display: none;" multiple>
+    <script src="script.js"></script>
+</body>
+</html> 
